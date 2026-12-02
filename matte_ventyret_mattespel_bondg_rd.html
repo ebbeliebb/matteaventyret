@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matteäventyret 🌾🐾</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Grundinställningar & Typsnitt */
+        body {
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+            overflow-x: hidden;
+            background: #87CEEB;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Bondgårdslandskap & Bakgrund */
+        .farm-sky {
+            background: linear-gradient(180deg, #56CCF2 0%, #9BE2FE 60%, #E0F7FA 100%);
+        }
+        .farm-meadow {
+            background: radial-gradient(ellipse at 50% 0%, #86efac 0%, #4ade80 45%, #22c55e 100%);
+            box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Flytande moln */
+        @keyframes driftCloud {
+            0% { transform: translateX(-15vw); }
+            100% { transform: translateX(115vw); }
+        }
+        .cloud-1 { animation: driftCloud 45s linear infinite; }
+        .cloud-2 { animation: driftCloud 65s linear infinite; animation-delay: -20s; }
+        .cloud-3 { animation: driftCloud 55s linear infinite; animation-delay: -35s; }
+
+        /* Djur-animationer */
+        @keyframes bounceWalk {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.03); }
+        }
+        @keyframes idleBreath {
+            0%, 100% { transform: scale(1, 1); }
+            50% { transform: scale(1.04, 0.96); }
+        }
+        @keyframes happyJump {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-22px) rotate(-8deg) scale(1.15); }
+            50% { transform: translateY(0) rotate(0deg) scale(0.95); }
+            75% { transform: translateY(-14px) rotate(8deg) scale(1.1); }
+        }
+        .pet-walking {
+            animation: bounceWalk 0.6s ease-in-out infinite;
+        }
+        .pet-idle {
+            animation: idleBreath 2.4s ease-in-out infinite;
+        }
+        .pet-happy {
+            animation: happyJump 0.75s ease-out;
+        }
+
+        /* Flygande partiklar (hjärtan, mynt, produkter) */
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translateY(0) scale(0.7); }
+            50% { opacity: 1; transform: translateY(-35px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-70px) scale(0.9); }
+        }
+        .floating-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUpFade 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 50;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 3D-knappar med bubbel- och skuggeffekt */
+        .btn-farm {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-farm:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-farm:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-farm:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* Skak-animation vid fel svar */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Pop-in för modaler */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.9) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-content {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Varg-animationer & varningspuls */
+        @keyframes wolfProwl {
+            0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+            50% { transform: translateY(-6px) rotate(3deg) scale(1.07); }
+        }
+        .wolf-prowl {
+            animation: wolfProwl 0.65s ease-in-out infinite;
+        }
+        @keyframes dangerPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+            50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+        }
+        .wolf-alert-pulse {
+            animation: dangerPulse 1.4s infinite;
+        }
+
+        /* Mattemodalens bakgrunder & miljöanimationer */
+        @keyframes bgAnimalCheer {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            25% { transform: translateY(-18px) scale(1.18) rotate(-8deg); }
+            50% { transform: translateY(-4px) scale(1.06) rotate(4deg); }
+            75% { transform: translateY(-14px) scale(1.14) rotate(7deg); }
+        }
+        .bg-cheer {
+            animation: bgAnimalCheer 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star-twinkle {
+            animation: twinkleStar 2.6s ease-in-out infinite;
+        }
+
+        @keyframes fireflyFloat {
+            0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.4; }
+            33% { transform: translate(10px, -12px) scale(1.2); opacity: 1; }
+            66% { transform: translate(-8px, -6px) scale(1); opacity: 0.7; }
+        }
+        .firefly {
+            animation: fireflyFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes butterflyFlutter {
+            0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+            50% { transform: translate(14px, -10px) rotate(8deg); }
+        }
+        .butterfly {
+            animation: butterflyFlutter 3.4s ease-in-out infinite;
+        }
+
+        /* Anpassad scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fef3c7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d97706; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-amber-950">
+
+    <!-- Toppmeny / Statusfält -->
+    <header class="bg-amber-100/95 backdrop-blur-md border-b-4 border-amber-300 sticky top-0 z-40 px-3 py-2.5 sm:px-6 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Logotyp -->
+            <div class="flex items-center gap-2.5">
+                <div class="bg-amber-500 text-white p-2 rounded-2xl shadow-inner text-2xl sm:text-3xl">
+                    🚜
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-amber-900 leading-tight tracking-wide flex items-center gap-1.5">
+                        <span>Matteäventyret</span>
+                        <span class="text-base sm:text-lg">🌾🐾</span>
+                    </h1>
+                    <p class="text-xs text-amber-700 font-semibold hidden sm:block">Räkna matte &amp; sköt om dina djur på äventyret!</p>
+                </div>
+            </div>
+
+            <!-- Resurser: Mynt, Djurantal, Streak & Ljud -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Lösta tal & 10-tal bonusindikator -->
+                <div class="hidden md:flex items-center gap-1.5 bg-blue-100 border-2 border-blue-300 px-3 py-1.5 rounded-2xl shadow-sm" title="Klara 10 matteuppgifter för +20 mynt i bonus!">
+                    <span class="text-lg">⭐</span>
+                    <span class="font-bold text-blue-900 text-sm"><span id="header-solved">0</span> lösta (<span id="header-milestone">0</span>/10)</span>
+                </div>
+
+                <!-- Streak-mätare -->
+                <div id="streak-badge" class="hidden sm:flex items-center gap-1.5 bg-orange-100 border-2 border-orange-300 px-3 py-1.5 rounded-2xl shadow-sm" title="Rätt i rad ger bonusmynt!">
+                    <span class="text-lg">🔥</span>
+                    <span class="font-bold text-orange-800 text-sm"><span id="header-streak">0</span> i rad</span>
+                </div>
+
+                <!-- Mynt -->
+                <div class="flex items-center gap-1.5 bg-yellow-300 border-2 border-yellow-500 px-3.5 py-1.5 rounded-2xl shadow-sm">
+                    <span class="text-xl">🪙</span>
+                    <span id="coin-display" class="font-display font-bold text-lg sm:text-xl text-amber-950">15</span>
+                </div>
+
+                <!-- Antal djur -->
+                <div class="flex items-center gap-1.5 bg-emerald-100 border-2 border-emerald-400 px-3 py-1.5 rounded-2xl shadow-sm">
+                    <span class="text-lg">🐾</span>
+                    <span id="pet-count-display" class="font-bold text-emerald-900 text-sm sm:text-base">1 djur</span>
+                </div>
+
+                <!-- Musikknapp -->
+                <button id="music-toggle-btn" onclick="toggleMusic()" class="px-2.5 py-2 sm:px-3 sm:py-2 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-2xl text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1 transition shadow-sm" title="Lugn bakgrundsmusik på/av">
+                    <span>🎵</span>
+                    <span id="music-toggle-label">Musik: På</span>
+                </button>
+
+                <!-- Ljudeffektsknapp -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2 sm:p-2.5 bg-white hover:bg-amber-50 border-2 border-amber-300 rounded-2xl text-lg sm:text-xl transition shadow-sm" title="Ljudeffekter på/av">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Huvudområde: Bondgården -->
+    <main class="flex-1 flex flex-col relative overflow-hidden">
+        
+        <!-- Himmel med sol, moln och lada -->
+        <div class="farm-sky relative h-44 sm:h-56 w-full overflow-hidden flex items-end justify-between px-4 sm:px-12 pt-4">
+            <!-- Sol -->
+            <div class="absolute top-4 right-6 sm:right-14 w-16 h-16 sm:w-20 sm:h-20 bg-yellow-300 rounded-full shadow-[0_0_40px_#fde047] flex items-center justify-center text-3xl sm:text-4xl animate-pulse">
+                ☀️
+            </div>
+
+            <!-- Flytande moln -->
+            <div class="cloud-1 absolute top-5 left-0 text-4xl sm:text-5xl opacity-90 pointer-events-none">☁️</div>
+            <div class="cloud-2 absolute top-12 left-1/3 text-3xl sm:text-4xl opacity-80 pointer-events-none">☁️</div>
+            <div class="cloud-3 absolute top-3 left-2/3 text-5xl opacity-85 pointer-events-none">☁️</div>
+
+            <!-- Kullar i bakgrunden -->
+            <div class="absolute -bottom-8 -left-10 w-2/3 h-28 bg-emerald-400 rounded-t-full opacity-90"></div>
+            <div class="absolute -bottom-10 -right-10 w-2/3 h-32 bg-green-500 rounded-t-full opacity-90"></div>
+
+            <!-- Bondgårdens Lada (SVG Illustration) -->
+            <div class="relative z-10 mb-[-6px] ml-1 sm:ml-6 transform hover:scale-105 transition cursor-pointer" onclick="showToast('Välkommen till Matteäventyret! Räkna matte för att fylla gården med djur 🏡🐾')">
+                <svg class="w-28 h-24 sm:w-40 sm:h-32 drop-shadow-md" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Tak -->
+                    <polygon points="100,10 15,65 35,65 100,25 165,65 185,65" fill="#7F1D1D"/>
+                    <polygon points="100,15 25,65 175,65" fill="#DC2626"/>
+                    <!-- Vägg -->
+                    <rect x="30" y="65" width="140" height="85" fill="#B91C1C" rx="4"/>
+                    <!-- Vita knutar -->
+                    <rect x="30" y="65" width="8" height="85" fill="#FEF2F2"/>
+                    <rect x="162" y="65" width="8" height="85" fill="#FEF2F2"/>
+                    <!-- Höloftsfönster -->
+                    <rect x="85" y="35" width="30" height="22" fill="#451A03" stroke="#FEF2F2" stroke-width="3" rx="3"/>
+                    <!-- Ladugårdsdörrar -->
+                    <rect x="65" y="92" width="70" height="58" fill="#991B1B" stroke="#FEF2F2" stroke-width="4" rx="2"/>
+                    <line x1="100" y1="92" x2="100" y2="150" stroke="#FEF2F2" stroke-width="4"/>
+                    <line x1="65" y1="92" x2="100" y2="150" stroke="#FEF2F2" stroke-width="3"/>
+                    <line x1="100" y1="92" x2="65" y2="150" stroke="#FEF2F2" stroke-width="3"/>
+                    <line x1="100" y1="92" x2="135" y2="150" stroke="#FEF2F2" stroke-width="3"/>
+                    <line x1="135" y1="92" x2="100" y2="150" stroke="#FEF2F2" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <!-- Träd & Väderkvarn / Dekor till höger -->
+            <div class="relative z-10 mb-[-4px] mr-2 sm:mr-10 flex items-end gap-2 pointer-events-none">
+                <span class="text-4xl sm:text-6xl drop-shadow">🌻</span>
+                <span class="text-5xl sm:text-7xl drop-shadow">🌳</span>
+            </div>
+        </div>
+
+        <!-- Trästaket mellan himmel och äng -->
+        <div class="w-full h-5 bg-amber-700 border-y-2 border-amber-900 flex justify-around items-center z-10 shadow-sm">
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+            <div class="w-3 h-7 bg-amber-600 border border-amber-900 rounded-t-sm"></div>
+        </div>
+
+        <!-- Själva hagen där djuren vandrar runt -->
+        <div id="farm-pasture" class="farm-meadow flex-1 relative min-h-[340px] sm:min-h-[400px] w-full overflow-hidden">
+            <!-- Varg-varningsbanner i hagen när en varg smyger in -->
+            <div id="wolf-alert-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 bg-red-600/95 text-white border-4 border-amber-300 rounded-3xl px-4 py-2.5 shadow-2xl w-[94%] max-w-lg wolf-alert-pulse">
+                <div class="flex items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-3xl sm:text-4xl wolf-prowl">🐺</span>
+                        <div>
+                            <div class="font-display font-bold text-sm sm:text-base leading-tight">Vargen Vilde smyger i hagen!</div>
+                            <div class="text-xs text-amber-100 font-bold">
+                                Siktar på <span id="wolf-target-label" class="underline text-white">Agda</span> • <span id="wolf-timer-display" class="bg-red-900 px-2 py-0.5 rounded-full">35s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openWolfModal()" class="btn-farm bg-amber-300 hover:bg-amber-200 text-amber-950 font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shrink-0">
+                        ⚔️ Stoppa vargen!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dekorativa blommor och grästuvor i hagen -->
+            <div class="absolute top-6 left-10 text-xl opacity-75 pointer-events-none">🌼</div>
+            <div class="absolute bottom-12 left-1/4 text-xl opacity-75 pointer-events-none">🌷</div>
+            <div class="absolute top-1/3 right-12 text-xl opacity-75 pointer-events-none">🌼</div>
+            <div class="absolute bottom-8 right-1/3 text-2xl opacity-70 pointer-events-none">🌿</div>
+            <div class="absolute top-16 left-1/2 text-lg opacity-70 pointer-events-none">🍀</div>
+
+            <!-- Behållare för djuren som ritas ut av JS -->
+            <div id="animals-container" class="absolute inset-0 w-full h-full"></div>
+
+            <!-- Vargen som syns ute i hagen under en attack -->
+            <div id="wolf-sprite" onclick="openWolfModal()" class="hidden absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer flex flex-col items-center select-none transition-all duration-300" style="left: 85%; top: 50%;" title="Klicka för att stoppa vargen!">
+                <div class="relative">
+                    <span class="absolute -top-4 -right-3 bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shadow animate-bounce">⚠️ Klicka!</span>
+                    <div class="text-5xl sm:text-6xl drop-shadow-lg wolf-prowl">🐺</div>
+                </div>
+                <div class="mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold shadow bg-red-600 text-white border-2 border-amber-300">
+                    Vargen Vilde
+                </div>
+            </div>
+
+            <!-- Snabbtips / Hjälpruta om man klickar på ett djur eller vill mata -->
+            <div id="selected-pet-banner" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md border-4 border-amber-400 rounded-3xl px-4 py-3 shadow-2xl w-[94%] max-w-lg modal-content">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="banner-emoji" class="text-4xl sm:text-5xl bg-amber-100 p-2 rounded-2xl">🐔</div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 id="banner-name" class="font-display font-bold text-lg sm:text-xl text-amber-950">Agda</h3>
+                                <button onclick="openRenameModal(selectedPetIndex)" class="bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 rounded-lg px-1.5 py-0.5 text-xs font-bold transition" title="Byt namn på djuret">✏️</button>
+                                <span id="banner-species" class="text-xs font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">Höna</span>
+                            </div>
+                            <!-- Mättnad & Glädje -->
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 mt-1 text-xs font-bold">
+                                <div class="flex items-center gap-1">
+                                    <span>🍎 Mättnad:</span>
+                                    <div class="w-20 h-2.5 bg-gray-200 rounded-full overflow-hidden border border-gray-300">
+                                        <div id="banner-hunger-bar" class="h-full bg-green-500 transition-all duration-300" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span>💖 Glädje:</span>
+                                    <div class="w-20 h-2.5 bg-gray-200 rounded-full overflow-hidden border border-gray-300">
+                                        <div id="banner-happy-bar" class="h-full bg-pink-500 transition-all duration-300" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="closePetBanner()" class="text-gray-400 hover:text-gray-700 font-bold text-xl p-1">✖</button>
+                </div>
+
+                <!-- Knappar för att klappa eller mata med vald mat -->
+                <div class="mt-3 pt-2.5 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="petSelectedAnimal()" class="btn-farm bg-pink-500 hover:bg-pink-400 text-white font-bold py-2 px-3.5 rounded-2xl text-sm flex items-center gap-1.5">
+                        <span>✋</span> Klappa
+                    </button>
+
+                    <div id="banner-feed-buttons" class="flex flex-wrap items-center gap-1.5">
+                        <!-- Fylls dynamiskt med tillgänglig mat i förrådet -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nedre kontrollpanel: Förråd + Stora Action-knappar -->
+        <section class="bg-amber-100 border-t-4 border-amber-300 px-3 py-3 sm:px-6 z-30 shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+                
+                <!-- Förrådsfält (Mat & Produkter) -->
+                <div class="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-start gap-2 bg-amber-50/90 border-2 border-amber-300 px-3 py-2 rounded-2xl">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mr-1">🎒 Förråd:</span>
+                    <div id="inventory-bar" class="flex flex-wrap items-center gap-2">
+                        <!-- Fylls med JS -->
+                    </div>
+                    <!-- Sälj skörd/produkter-knapp om man har några -->
+                    <button id="sell-produce-btn" onclick="sellAllProduce()" class="hidden btn-farm bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs px-3 py-1.5 rounded-xl ml-1 flex items-center gap-1">
+                        <span>💰 Sälj varor (<span id="produce-value">0</span> 🪙)</span>
+                    </button>
+                </div>
+
+                <!-- Huvudknappar: Räkna Matte & Bondgårdsbutik -->
+                <div class="w-full md:w-auto flex items-center justify-center gap-3">
+                    <button onclick="openMathModal()" class="flex-1 md:flex-initial btn-farm bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center justify-center gap-2">
+                        <span class="text-2xl">🧮</span>
+                        <span>Räkna matte</span>
+                    </button>
+
+                    <button onclick="openShopModal()" class="flex-1 md:flex-initial btn-farm bg-gradient-to-b from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center justify-center gap-2">
+                        <span class="text-2xl">🏪</span>
+                        <span>Bondgårdsbutik</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast-meddelanden (ersätter alert) -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[90%] max-w-md"></div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: RÄKNA MATTE (TJÄNA MYNT)          -->
+    <!-- ========================================== -->
+    <div id="math-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4">
+        <div id="math-modal-shell" class="relative rounded-3xl max-w-xl w-full p-4 sm:p-6 shadow-2xl modal-content overflow-hidden border-4 border-sky-300 transition-colors duration-500">
+            
+            <!-- Levande, illustrerad bondgårdsbakgrund i hela mattemodalen -->
+            <div id="math-scene-bg" class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <!-- Fylls dynamiskt av renderMathScene() -->
+            </div>
+
+            <!-- Innehållslager ovanpå bakgrunden -->
+            <div class="relative z-10">
+                <!-- Övre rad: Titel + Stäng-knapp -->
+                <div class="flex items-center justify-between gap-2 mb-3 bg-white/85 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/90 shadow-sm">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl sm:text-3xl bg-blue-100 p-1.5 sm:p-2 rounded-xl">🧮</span>
+                        <div>
+                            <h2 class="font-display font-bold text-xl sm:text-2xl text-blue-950 leading-tight">Räkna matte</h2>
+                            <p class="text-[11px] sm:text-xs text-gray-700 font-semibold">Välj miljö, räknesätt & nivå!</p>
+                        </div>
+                    </div>
+                    <button onclick="closeMathModal()" class="w-9 h-9 bg-gray-100/90 hover:bg-gray-200 rounded-full font-bold text-gray-700 flex items-center justify-center transition shrink-0">✖</button>
+                </div>
+
+                <!-- Bakgrundsväljare -->
+                <div class="mb-2.5 bg-white/80 backdrop-blur-md p-1.5 rounded-2xl border border-white/90 shadow-sm">
+                    <div class="flex items-center justify-between px-1 mb-1">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">🖼️ Bakgrundsmiljö</span>
+                        <span id="active-scene-name" class="text-[10px] font-bold text-blue-800">Solig Äng</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                        <button id="bg-btn-meadow" onclick="setMathTheme('meadow')" class="py-1 px-1 rounded-xl font-bold text-[11px] transition bg-emerald-600 text-white shadow flex flex-col items-center justify-center">
+                            <span>🌻</span>
+                            <span>Äng</span>
+                        </button>
+                        <button id="bg-btn-barn" onclick="setMathTheme('barn')" class="py-1 px-1 rounded-xl font-bold text-[11px] transition text-slate-800 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span>🏚️</span>
+                            <span>Ladan</span>
+                        </button>
+                        <button id="bg-btn-orchard" onclick="setMathTheme('orchard')" class="py-1 px-1 rounded-xl font-bold text-[11px] transition text-slate-800 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span>🍎</span>
+                            <span>Trädgård</span>
+                        </button>
+                        <button id="bg-btn-night" onclick="setMathTheme('night')" class="py-1 px-1 rounded-xl font-bold text-[11px] transition text-slate-800 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span>🌙</span>
+                            <span>Natt</span>
+                        </button>
+                        <button id="bg-btn-auto" onclick="setMathTheme('auto')" class="py-1 px-1 rounded-xl font-bold text-[11px] transition text-slate-800 hover:bg-white/80 flex flex-col items-center justify-center" title="Byter miljö automatiskt var 3:e rätta svar!">
+                            <span>🔄</span>
+                            <span>Auto</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Välj räknesätt -->
+                <div class="mb-2.5 bg-white/80 backdrop-blur-md p-1.5 rounded-2xl border border-white/90 shadow-sm">
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-1">
+                        <button id="op-addition" onclick="setOperation('addition')" class="py-1.5 px-1.5 rounded-xl font-bold text-xs transition bg-indigo-600 text-white shadow flex flex-col items-center justify-center">
+                            <span class="text-sm">➕</span>
+                            <span>Addition</span>
+                        </button>
+                        <button id="op-subtraction" onclick="setOperation('subtraction')" class="py-1.5 px-1.5 rounded-xl font-bold text-xs transition text-indigo-950 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span class="text-sm">➖</span>
+                            <span>Subtraktion</span>
+                        </button>
+                        <button id="op-multiplication" onclick="setOperation('multiplication')" class="py-1.5 px-1.5 rounded-xl font-bold text-xs transition text-indigo-950 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span class="text-sm">✖️</span>
+                            <span>Multiplik.</span>
+                        </button>
+                        <button id="op-division" onclick="setOperation('division')" class="py-1.5 px-1.5 rounded-xl font-bold text-xs transition text-indigo-950 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span class="text-sm">➗</span>
+                            <span>Division</span>
+                        </button>
+                        <button id="op-mixed" onclick="setOperation('mixed')" class="col-span-2 sm:col-span-1 py-1.5 px-1.5 rounded-xl font-bold text-xs transition text-indigo-950 hover:bg-white/80 flex flex-col items-center justify-center">
+                            <span class="text-sm">🎲</span>
+                            <span>Blandat</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Välj svårighetsgrad -->
+                <div class="mb-3 bg-white/80 backdrop-blur-md p-1.5 rounded-2xl border border-white/90 shadow-sm">
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button id="diff-easy" onclick="setDifficulty('easy')" class="py-1.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition bg-blue-600 text-white shadow">
+                            🌱 Lätt
+                            <span class="block text-[10px] opacity-90">+5 🪙</span>
+                        </button>
+                        <button id="diff-medium" onclick="setDifficulty('medium')" class="py-1.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition text-blue-900 hover:bg-white/80">
+                            🌻 Medel
+                            <span class="block text-[10px] opacity-90">+10 🪙</span>
+                        </button>
+                        <button id="diff-hard" onclick="setDifficulty('hard')" class="py-1.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition text-blue-900 hover:bg-white/80">
+                            🏆 Svår
+                            <span class="block text-[10px] opacity-90">+18 🪙</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Matteuppgiften i ett frostat, högkontrastkort ovanpå bondgårdsscenen -->
+                <div id="math-card" class="bg-white/88 backdrop-blur-md border-2 border-white rounded-3xl p-4 sm:p-5 text-center shadow-lg relative overflow-hidden">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-blue-900 mb-2">
+                        <span id="math-category-label" class="bg-blue-100/90 px-2.5 py-1 rounded-full">➕ Addition</span>
+                        <span class="bg-orange-100/90 text-orange-800 px-2.5 py-1 rounded-full">🔥 Svit: <span id="modal-streak">0</span></span>
+                    </div>
+
+                    <!-- Bonusmätare: 10 klarade uppgifter = +20 mynt -->
+                    <div class="bg-amber-50/95 border border-amber-300 rounded-2xl px-3 py-2 mb-2.5 text-left shadow-inner">
+                        <div class="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-amber-950 mb-1">
+                            <span class="flex items-center gap-1">🎁 Bonusmätare (10 uppgifter)</span>
+                            <span class="bg-yellow-300 border border-yellow-500 text-amber-950 px-2 py-0.5 rounded-full">
+                                <span id="milestone-progress-text">0</span>/10 → +20 🪙
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-amber-200/80 rounded-full overflow-hidden border border-amber-300 p-0.5">
+                            <div id="milestone-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div id="math-question" class="font-display font-bold text-4xl sm:text-5xl text-slate-900 my-3 sm:my-4 tracking-wide drop-shadow-sm">
+                        4 + 3 = ?
+                    </div>
+
+                    <!-- 4 Svarsalternativ -->
+                    <div id="math-choices" class="grid grid-cols-2 gap-2.5 sm:gap-3 mt-3">
+                        <!-- Fylls dynamiskt med JS -->
+                    </div>
+
+                    <!-- Feedback-meddelande -->
+                    <div id="math-feedback" class="mt-3 min-h-[26px] font-bold text-sm sm:text-base"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: BONDGÅRDSBUTIKEN (KÖP DJUR & MAT)  -->
+    <!-- ========================================== -->
+    <div id="shop-modal" class="hidden fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-amber-50 border-4 border-amber-400 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl modal-content overflow-hidden">
+            
+            <!-- Butikens Header -->
+            <div class="bg-amber-200/80 px-5 py-4 border-b-2 border-amber-300 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-3xl">🏪</span>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl text-amber-950">Bondgårdsbutiken</h2>
+                        <p class="text-xs text-amber-800 font-semibold">Köp nya djur vänner eller fyll på matförrådet!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="bg-yellow-300 border-2 border-yellow-500 px-3 py-1 rounded-2xl font-display font-bold text-amber-950 flex items-center gap-1">
+                        <span>🪙</span> <span id="shop-coin-display">15</span>
+                    </div>
+                    <button onclick="closeShopModal()" class="w-9 h-9 bg-white hover:bg-amber-100 rounded-full font-bold text-amber-900 flex items-center justify-center transition">✖</button>
+                </div>
+            </div>
+
+            <!-- Flikar: Djur eller Foder & Mat -->
+            <div class="flex gap-2 px-5 pt-3 bg-amber-100/60 border-b border-amber-200">
+                <button id="tab-animals" onclick="switchShopTab('animals')" class="px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base bg-amber-50 text-amber-950 border-t-2 border-x-2 border-amber-300 -mb-[1px]">
+                    🐄 Bondgårdsdjur
+                </button>
+                <button id="tab-food" onclick="switchShopTab('food')" class="px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base text-amber-800 hover:bg-amber-200/50">
+                    🥕 Mat & Foder
+                </button>
+            </div>
+
+            <!-- Butiksinnehåll (Scrollbart) -->
+            <div id="shop-items-container" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Fylls dynamiskt med JS -->
+            </div>
+
+            <!-- Sidfot i butiken med möjlighet att återställa spel om man vill börja om -->
+            <div class="px-5 py-2.5 bg-amber-100 border-t border-amber-200 flex justify-between items-center text-xs text-amber-800">
+                <span>Dina framsteg sparas automatiskt 💾</span>
+                <button onclick="askResetGame()" class="text-red-600 hover:underline font-bold">Börja om från början</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bekräftelse-dialog för återställning (utan window.confirm) -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-red-400 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl modal-content">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Börja om på ny gård?</h3>
+            <p class="text-sm text-gray-600 mb-5">Alla dina mynt, djur och foder kommer att nollställas. Är du säker?</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeResetModal()" class="btn-farm bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 px-5 rounded-2xl">Avbryt</button>
+                <button onclick="confirmResetGame()" class="btn-farm bg-red-500 hover:bg-red-600 text-white font-bold py-2.5 px-5 rounded-2xl">Ja, börja om</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal för att välja eller byta namn på ett djur -->
+    <div id="name-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-50 border-4 border-amber-400 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl modal-content">
+            <div id="name-modal-emoji" class="text-5xl mb-2">🐔</div>
+            <h3 id="name-modal-title" class="font-display font-bold text-xl text-amber-950 mb-1">Vad ska djuret heta?</h3>
+            <p id="name-modal-subtitle" class="text-xs text-amber-800 font-semibold mb-4">Skriv ett eget namn här nedanför!</p>
+            <input id="pet-name-input" type="text" maxlength="18" placeholder="Skriv ett namn..." class="w-full text-center font-display font-bold text-lg bg-white border-2 border-amber-400 focus:border-amber-600 focus:outline-none rounded-2xl px-4 py-2.5 text-amber-950 mb-4 shadow-inner" onkeydown="if(event.key==='Enter') submitPetName()" />
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeNameModal()" class="btn-farm bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2.5 px-4 rounded-2xl text-sm">Avbryt</button>
+                <button onclick="submitPetName()" class="btn-farm bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-2.5 px-5 rounded-2xl text-sm">✅ Spara namn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: VARGENS UTMANINGAR (RÄDDA DJURET) -->
+    <!-- ========================================== -->
+    <div id="wolf-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-gradient-to-b from-slate-900 via-slate-800 to-amber-950 border-4 border-red-500 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl modal-content text-white relative overflow-hidden">
+            <!-- Övre rad -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-4xl wolf-prowl">🐺</span>
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-amber-300 leading-tight">Vargens Utmaning!</h2>
+                        <p class="text-xs text-slate-200 font-semibold">Klara 3 olika utmaningar för att rädda <span id="wolf-modal-pet-name" class="text-amber-300 font-extrabold">Agda</span>!</p>
+                    </div>
+                </div>
+                <button onclick="closeWolfModal()" class="w-9 h-9 bg-white/15 hover:bg-white/25 rounded-full font-bold text-white flex items-center justify-center transition shrink-0">✖</button>
+            </div>
+
+            <!-- Statusrad: Tid kvar & Framsteg (3 steg) -->
+            <div class="bg-black/40 border border-white/15 rounded-2xl p-3 mb-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">⏳</span>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Tid kvar</div>
+                        <div id="wolf-modal-timer" class="font-display font-bold text-xl text-red-400">35s</div>
+                    </div>
+                </div>
+
+                <!-- 3 steg-indikatorer -->
+                <div class="flex items-center gap-2">
+                    <span id="wolf-step-1" class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-display font-bold flex items-center justify-center text-sm shadow">1</span>
+                    <span class="w-4 h-1 bg-white/25 rounded"></span>
+                    <span id="wolf-step-2" class="w-8 h-8 rounded-full bg-white/20 text-white font-display font-bold flex items-center justify-center text-sm">2</span>
+                    <span class="w-4 h-1 bg-white/25 rounded"></span>
+                    <span id="wolf-step-3" class="w-8 h-8 rounded-full bg-white/20 text-white font-display font-bold flex items-center justify-center text-sm">3</span>
+                </div>
+
+                <div class="text-right">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Räddningsbonus</div>
+                    <div class="font-display font-bold text-base text-yellow-300">+25 🪙</div>
+                </div>
+            </div>
+
+            <!-- Själva utmaningskortet -->
+            <div id="wolf-challenge-card" class="bg-white text-slate-900 rounded-3xl p-4 sm:p-5 text-center shadow-xl">
+                <div class="inline-block bg-red-100 text-red-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2" id="wolf-challenge-type">
+                    🧩 Utmaning 1/3: Saknat tal
+                </div>
+                <p id="wolf-challenge-hint" class="text-xs sm:text-sm text-slate-600 font-bold mb-2">
+                    Vilket tal ska stå i rutan?
+                </p>
+                <div id="wolf-challenge-question" class="font-display font-bold text-3xl sm:text-4xl text-slate-950 my-3 tracking-wide">
+                    6 + [ ? ] = 14
+                </div>
+
+                <!-- 4 Svarsalternativ -->
+                <div id="wolf-challenge-choices" class="grid grid-cols-2 gap-2.5 mt-3"></div>
+
+                <div id="wolf-challenge-feedback" class="mt-3 min-h-[24px] font-bold text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           0. SÄKER LAGRING (FALLBACK OM LOCALSTORAGE BLOCKERS I IFRAME/BLOB)
+           ========================================================================== */
+        const memoryStorage = {};
+        function safeGetItem(key) {
+            try {
+                return window.localStorage.getItem(key);
+            } catch (e) {
+                return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+            }
+        }
+        function safeSetItem(key, value) {
+            try {
+                window.localStorage.setItem(key, value);
+            } catch (e) {
+                memoryStorage[key] = value;
+            }
+        }
+        function safeRemoveItem(key) {
+            try {
+                window.localStorage.removeItem(key);
+            } catch (e) {
+                delete memoryStorage[key];
+            }
+        }
+
+        /* ==========================================================================
+           1. SPELDATA & KATALOGER (SVENSKA)
+           ========================================================================== */
+        const STORAGE_KEY = 'matteaventyret_save_v1';
+
+        const ANIMAL_CATALOG = [
+            {
+                id: 'hen',
+                species: 'Höna',
+                defaultName: 'Agda',
+                emoji: '🐔',
+                price: 45,
+                requiredSolved: 0,
+                requiredAnimals: 0,
+                favoriteFood: 'feed',
+                produce: { id: 'egg', name: 'Färska ägg', emoji: '🥚', value: 5 },
+                description: 'En pigg och nyfiken höna som älskar att sprätta i gräset.'
+            },
+            {
+                id: 'rabbit',
+                species: 'Kanin',
+                defaultName: 'Skutt',
+                emoji: '🐰',
+                price: 75,
+                requiredSolved: 5,
+                requiredAnimals: 1,
+                favoriteFood: 'carrot',
+                produce: { id: 'clover', name: 'Lyckoklöver', emoji: '🍀', value: 8 },
+                description: 'En mjuk liten kanin som skuttar glatt efter krispiga morötter.'
+            },
+            {
+                id: 'cat',
+                species: 'Bondkatt',
+                defaultName: 'Misse',
+                emoji: '🐱',
+                price: 130,
+                requiredSolved: 12,
+                requiredAnimals: 2,
+                favoriteFood: 'feed',
+                produce: { id: 'yarn', name: 'Nystan', emoji: '🧶', value: 12 },
+                description: 'Gårdens mysigaste spinnmaskin som håller koll på ladan.'
+            },
+            {
+                id: 'dog',
+                species: 'Vallhund',
+                defaultName: 'Buster',
+                emoji: '🐶',
+                price: 200,
+                requiredSolved: 20,
+                requiredAnimals: 3,
+                favoriteFood: 'apple',
+                produce: { id: 'bone', name: 'Guldpinne', emoji: '🦴', value: 15 },
+                description: 'En trogen vän som viftar på svansen så fort du räknar rätt.'
+            },
+            {
+                id: 'pig',
+                species: 'Gris',
+                defaultName: 'Nasse',
+                emoji: '🐷',
+                price: 300,
+                requiredSolved: 30,
+                requiredAnimals: 4,
+                favoriteFood: 'apple',
+                produce: { id: 'truffle', name: 'Skogstryffel', emoji: '🍄', value: 20 },
+                description: 'En glad liten gris med supernos för saftiga äpplen.'
+            },
+            {
+                id: 'sheep',
+                species: 'Får',
+                defaultName: 'Ulla',
+                emoji: '🐑',
+                price: 420,
+                requiredSolved: 42,
+                requiredAnimals: 5,
+                favoriteFood: 'hay',
+                produce: { id: 'wool', name: 'Mjuk ull', emoji: '☁️', value: 25 },
+                description: 'Ett fluffigt får som ger varm och mjuk ull när det är mätt.'
+            },
+            {
+                id: 'cow',
+                species: 'Ko',
+                defaultName: 'Rosa',
+                emoji: '🐄',
+                price: 580,
+                requiredSolved: 55,
+                requiredAnimals: 6,
+                favoriteFood: 'hay',
+                produce: { id: 'milk', name: 'Gårdsmjölk', emoji: '🥛', value: 32 },
+                description: 'En snäll mjölkko som älskar doften av nybärgat hö.'
+            },
+            {
+                id: 'horse',
+                species: 'Häst',
+                defaultName: 'Blixten',
+                emoji: '🐴',
+                price: 800,
+                requiredSolved: 75,
+                requiredAnimals: 7,
+                favoriteFood: 'carrot',
+                produce: { id: 'horseshoe', name: 'Lyckosko', emoji: '🧲', value: 45 },
+                description: 'Gårdens ståtliga springare som bara flyttar in hos sanna mattemästare.'
+            },
+            {
+                id: 'monkey',
+                species: 'Apa',
+                defaultName: 'Tatti',
+                emoji: '🐵',
+                price: 1000,
+                requiredSolved: 90,
+                requiredAnimals: 8,
+                favoriteFood: 'apple',
+                produce: { id: 'banana', name: 'Guldbanan', emoji: '🍌', value: 60 },
+                description: 'Den busiga och supersmarta apan Tatti som älskar söta äpplen!'
+            }
+        ];
+
+        const FOOD_CATALOG = [
+            {
+                id: 'feed',
+                name: 'Djurfoder',
+                emoji: '🌾',
+                price: 8,
+                amountPerBuy: 3,
+                hungerRestore: 25,
+                happyRestore: 10,
+                description: 'Näringsrikt spannmål som alla djur på gården tycker om.'
+            },
+            {
+                id: 'hay',
+                name: 'Höbal',
+                emoji: '🌿',
+                price: 14,
+                amountPerBuy: 3,
+                hungerRestore: 40,
+                happyRestore: 15,
+                description: 'Doftande sommarhö – extra uppskattat av kor och får.'
+            },
+            {
+                id: 'carrot',
+                name: 'Morot',
+                emoji: '🥕',
+                price: 18,
+                amountPerBuy: 3,
+                hungerRestore: 35,
+                happyRestore: 25,
+                description: 'Knapriga morötter som gör kaniner och hästar överlyckliga.'
+            },
+            {
+                id: 'apple',
+                name: 'Rött äpple',
+                emoji: '🍎',
+                price: 22,
+                amountPerBuy: 3,
+                hungerRestore: 45,
+                happyRestore: 30,
+                description: 'Söta och saftiga äpplen direkt från trädgården.'
+            }
+        ];
+
+        const PRODUCE_MAP = {};
+        ANIMAL_CATALOG.forEach(a => {
+            PRODUCE_MAP[a.produce.id] = a.produce;
+        });
+
+        /* ==========================================================================
+           2. MATTEMODALENS FYRA BONDGÅRDSBAKGRUNDER
+           ========================================================================== */
+        const MATH_SCENE_KEYS = ['meadow', 'barn', 'orchard', 'night'];
+
+        const MATH_SCENES = {
+            meadow: {
+                name: 'Solig Äng',
+                borderClass: 'border-sky-300',
+                render: () => `
+                    <div class="absolute inset-0 bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-200"></div>
+                    <div class="absolute top-3 right-5 text-4xl animate-pulse">☀️</div>
+                    <div class="cloud-1 absolute top-4 left-2 text-3xl opacity-85">☁️</div>
+                    <div class="cloud-2 absolute top-10 left-1/2 text-2xl opacity-75">☁️</div>
+                    <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-emerald-500 to-green-400 rounded-t-[45%]"></div>
+                    <div class="absolute bottom-4 left-6 text-2xl">🌼</div>
+                    <div class="absolute bottom-6 right-8 text-2xl">🌻</div>
+                    <div id="scene-pet-1" class="absolute bottom-4 left-12 text-4xl drop-shadow">🐔</div>
+                    <div id="scene-pet-2" class="absolute bottom-5 right-14 text-4xl drop-shadow">🐰</div>
+                    <div id="scene-celebration" class="absolute inset-0"></div>
+                `
+            },
+            barn: {
+                name: 'Röda Ladan',
+                borderClass: 'border-red-400',
+                render: () => `
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-800 via-amber-700 to-amber-900"></div>
+                    <div class="absolute top-0 inset-x-0 h-6 bg-amber-950/70"></div>
+                    <div class="absolute top-6 right-6 w-16 h-16 bg-sky-200 border-4 border-amber-100 rounded-xl flex items-center justify-center text-2xl shadow-inner">🌤️</div>
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-yellow-600 to-amber-500"></div>
+                    <div class="absolute bottom-3 left-5 text-3xl">🌾</div>
+                    <div class="absolute bottom-3 right-6 text-3xl">🌾</div>
+                    <div id="scene-pet-1" class="absolute bottom-4 left-14 text-4xl drop-shadow">🐷</div>
+                    <div id="scene-pet-2" class="absolute bottom-4 right-14 text-4xl drop-shadow">🐄</div>
+                    <div id="scene-celebration" class="absolute inset-0"></div>
+                `
+            },
+            orchard: {
+                name: 'Äppelträdgården',
+                borderClass: 'border-amber-400',
+                render: () => `
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-200 via-lime-100 to-emerald-300"></div>
+                    <div class="absolute top-3 left-5 text-5xl opacity-90">🌳</div>
+                    <div class="absolute top-7 left-9 text-base">🍎</div>
+                    <div class="absolute top-9 left-14 text-base">🍎</div>
+                    <div class="butterfly absolute top-12 right-12 text-2xl">🦋</div>
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-green-600 to-lime-500 rounded-t-[35%]"></div>
+                    <div id="scene-pet-1" class="absolute bottom-4 left-12 text-4xl drop-shadow">🐴</div>
+                    <div id="scene-pet-2" class="absolute bottom-4 right-14 text-4xl drop-shadow">🐑</div>
+                    <div id="scene-celebration" class="absolute inset-0"></div>
+                `
+            },
+            night: {
+                name: 'Stjärnklara Natten',
+                borderClass: 'border-indigo-400',
+                render: () => `
+                    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-indigo-950 to-emerald-950"></div>
+                    <div class="absolute top-3 right-6 text-4xl">🌙</div>
+                    <div class="star-twinkle absolute top-5 left-8 text-lg">⭐</div>
+                    <div class="star-twinkle absolute top-10 left-1/3 text-sm" style="animation-delay:0.8s">✨</div>
+                    <div class="star-twinkle absolute top-6 right-1/3 text-base" style="animation-delay:1.5s">⭐</div>
+                    <div class="firefly absolute bottom-16 left-1/4 text-sm">✨</div>
+                    <div class="firefly absolute bottom-20 right-1/4 text-sm" style="animation-delay:1.7s">✨</div>
+                    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-emerald-950 to-teal-900 rounded-t-[40%]"></div>
+                    <div id="scene-pet-1" class="absolute bottom-4 left-12 text-4xl drop-shadow">🐱</div>
+                    <div id="scene-pet-2" class="absolute bottom-4 right-14 text-4xl drop-shadow">🐶</div>
+                    <div id="scene-celebration" class="absolute inset-0"></div>
+                `
+            }
+        };
+
+        /* ==========================================================================
+           3. SPELTILLSTÅND, LJUDMOTOR & LUGN BAKGRUNDSMUSIK
+           ========================================================================== */
+        let gameState = {
+            coins: 15,
+            solvedCount: 0,
+            streak: 0,
+            operation: 'addition',
+            difficulty: 'easy',
+            mathTheme: 'meadow',
+            autoSceneIndex: 0,
+            soundEnabled: true,
+            musicEnabled: true,
+            animals: [], // { id, name, hunger, happiness, x, y, vx, dir, feedCount }
+            food: { feed: 2, hay: 0, carrot: 0, apple: 0 },
+            produce: {}  // { egg: 0, milk: 0, ... }
+        };
+
+        let selectedPetIndex = null;
+        let currentMathProblem = null;
+        let currentShopTab = 'animals';
+        let mathLocked = false;
+        let pendingNameAction = null; // { mode: 'buy', animalId } eller { mode: 'rename', petIndex }
+
+        // Varg-state (vargen Vilde som smyger in och utmanar spelaren)
+        let wolfState = {
+            active: false,
+            targetIndex: 0,
+            timeLeft: 38,
+            step: 0, // 0, 1, 2 (3 utmaningar totalt)
+            x: 88,
+            y: 50,
+            currentChallenge: null,
+            locked: false
+        };
+
+        function initDefaultState() {
+            gameState.coins = 15;
+            gameState.solvedCount = 0;
+            gameState.streak = 0;
+            gameState.operation = 'addition';
+            gameState.difficulty = 'easy';
+            gameState.mathTheme = 'meadow';
+            gameState.autoSceneIndex = 0;
+            gameState.soundEnabled = true;
+            gameState.musicEnabled = true;
+            gameState.animals = [
+                {
+                    id: 'hen',
+                    name: 'Agda',
+                    hunger: 75,
+                    happiness: 85,
+                    x: 45,
+                    y: 48,
+                    vx: 0.08,
+                    dir: 1,
+                    feedCount: 0
+                }
+            ];
+            gameState.food = { feed: 2, hay: 0, carrot: 0, apple: 0 };
+            gameState.produce = {};
+        }
+
+        function saveGame() {
+            try {
+                safeSetItem(STORAGE_KEY, JSON.stringify(gameState));
+            } catch (e) {
+                // Ignorera sparningsfel
+            }
+        }
+
+        function loadGame() {
+            try {
+                const raw = safeGetItem(STORAGE_KEY);
+                if (!raw) {
+                    initDefaultState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                initDefaultState();
+                if (typeof parsed.coins === 'number') gameState.coins = parsed.coins;
+                if (typeof parsed.solvedCount === 'number') gameState.solvedCount = parsed.solvedCount;
+                if (typeof parsed.streak === 'number') gameState.streak = parsed.streak;
+                if (parsed.operation) gameState.operation = parsed.operation;
+                if (parsed.difficulty) gameState.difficulty = parsed.difficulty;
+                if (parsed.mathTheme) gameState.mathTheme = parsed.mathTheme;
+                if (typeof parsed.autoSceneIndex === 'number') gameState.autoSceneIndex = parsed.autoSceneIndex;
+                if (typeof parsed.soundEnabled === 'boolean') gameState.soundEnabled = parsed.soundEnabled;
+                if (typeof parsed.musicEnabled === 'boolean') gameState.musicEnabled = parsed.musicEnabled;
+                if (Array.isArray(parsed.animals) && parsed.animals.length > 0) {
+                    gameState.animals = parsed.animals;
+                }
+                if (parsed.food && typeof parsed.food === 'object') {
+                    gameState.food = Object.assign({ feed: 0, hay: 0, carrot: 0, apple: 0 }, parsed.food);
+                }
+                if (parsed.produce && typeof parsed.produce === 'object') {
+                    gameState.produce = parsed.produce;
+                }
+            } catch (e) {
+                initDefaultState();
+            }
+        }
+
+        // Ljudmotor & Lugn Bakgrundsmusik via Web Audio API (helt utan externa ljudfiler)
+        let audioCtx = null;
+        let musicIntervalId = null;
+        let musicStepIndex = 0;
+
+        const CALM_MELODY_NOTES = [
+            261.63, 329.63, 392.00, 329.63,
+            349.23, 440.00, 392.00, 329.63,
+            293.66, 349.23, 329.63, 261.63,
+            246.94, 293.66, 261.63, 0
+        ];
+
+        function getAudioContext() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!audioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function playCalmMusicNote() {
+            if (!gameState.musicEnabled || document.hidden) return;
+            const ctx = getAudioContext();
+            if (!ctx || ctx.state !== 'running') return;
+
+            const freq = CALM_MELODY_NOTES[musicStepIndex % CALM_MELODY_NOTES.length];
+            musicStepIndex++;
+            if (!freq) return;
+
+            try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(900, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.028, now + 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.9);
+            } catch (e) {
+                // Ignorera ljudfel
+            }
+        }
+
+        function startCalmMusic() {
+            if (musicIntervalId) return;
+            musicIntervalId = setInterval(playCalmMusicNote, 830);
+        }
+
+        function stopCalmMusic() {
+            if (musicIntervalId) {
+                clearInterval(musicIntervalId);
+                musicIntervalId = null;
+            }
+        }
+
+        function updateMusicButtonUI() {
+            const label = document.getElementById('music-toggle-label');
+            const btn = document.getElementById('music-toggle-btn');
+            if (label) {
+                label.textContent = gameState.musicEnabled ? 'Musik: På' : 'Musik: Av';
+            }
+            if (btn) {
+                btn.className = gameState.musicEnabled
+                    ? 'px-2.5 py-2 sm:px-3 sm:py-2 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-2xl text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1 transition shadow-sm'
+                    : 'px-2.5 py-2 sm:px-3 sm:py-2 bg-gray-100 hover:bg-gray-200 border-2 border-gray-300 rounded-2xl text-xs sm:text-sm font-bold text-gray-500 flex items-center gap-1 transition shadow-sm';
+            }
+        }
+
+        function toggleMusic() {
+            gameState.musicEnabled = !gameState.musicEnabled;
+            updateMusicButtonUI();
+            if (gameState.musicEnabled) {
+                getAudioContext();
+                startCalmMusic();
+                playCalmMusicNote();
+                showToast('🎵 Lugn bakgrundsmusik påslagen');
+            } else {
+                stopCalmMusic();
+                showToast('🔇 Bakgrundsmusik avstängd');
+            }
+            saveGame();
+        }
+
+        function updateSoundIcon() {
+            const btn = document.getElementById('sound-toggle-btn');
+            if (btn) {
+                btn.textContent = gameState.soundEnabled ? '🔊' : '🔇';
+            }
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            updateSoundIcon();
+            if (gameState.soundEnabled) {
+                playSound('pop');
+            }
+            saveGame();
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (gameState.musicEnabled) {
+                getAudioContext();
+                startCalmMusic();
+            }
+        }, { once: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopCalmMusic();
+            } else if (gameState.musicEnabled) {
+                startCalmMusic();
+            }
+        });
+
+        function playSound(type) {
+            if (!gameState.soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.09);
+                    osc.frequency.setValueAtTime(783.99, now + 0.18);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc.start(now);
+                    osc.stop(now + 0.42);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'coin') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(987.77, now);
+                    osc.frequency.setValueAtTime(1318.51, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'feed' || type === 'pet') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(380, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'wolf') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+                    gain.gain.setValueAtTime(0.13, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(500, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                }
+            } catch (e) {
+                // Ignorera ljudfel
+            }
+        }
+
+        /* ==========================================================================
+           4. UI-UPPDATERINGAR, TOASTS & PARTIKLAR
+           ========================================================================== */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'bg-amber-950/90 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-lg border-2 border-amber-400 text-center modal-content';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function spawnParticle(xPercent, yPercent, text) {
+            const pasture = document.getElementById('farm-pasture');
+            if (!pasture) return;
+            const el = document.createElement('div');
+            el.className = 'floating-particle text-lg sm:text-xl';
+            el.style.left = xPercent + '%';
+            el.style.top = yPercent + '%';
+            el.textContent = text;
+            pasture.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }
+
+        function updateHeaderUI() {
+            const coinEl = document.getElementById('coin-display');
+            const shopCoinEl = document.getElementById('shop-coin-display');
+            const petCountEl = document.getElementById('pet-count-display');
+            const headerSolvedEl = document.getElementById('header-solved');
+            const headerMilestoneEl = document.getElementById('header-milestone');
+            const headerStreakEl = document.getElementById('header-streak');
+            const modalStreakEl = document.getElementById('modal-streak');
+            const milestoneTextEl = document.getElementById('milestone-progress-text');
+            const milestoneBarEl = document.getElementById('milestone-progress-bar');
+
+            const milestoneProgress = gameState.solvedCount % 10;
+
+            if (coinEl) coinEl.textContent = gameState.coins;
+            if (shopCoinEl) shopCoinEl.textContent = gameState.coins;
+            if (petCountEl) petCountEl.textContent = `${gameState.animals.length} djur`;
+            if (headerSolvedEl) headerSolvedEl.textContent = gameState.solvedCount;
+            if (headerMilestoneEl) headerMilestoneEl.textContent = milestoneProgress;
+            if (headerStreakEl) headerStreakEl.textContent = gameState.streak;
+            if (modalStreakEl) modalStreakEl.textContent = gameState.streak;
+            if (milestoneTextEl) milestoneTextEl.textContent = milestoneProgress;
+            if (milestoneBarEl) milestoneBarEl.style.width = (milestoneProgress * 10) + '%';
+        }
+
+        function updateInventoryUI() {
+            const bar = document.getElementById('inventory-bar');
+            if (!bar) return;
+            bar.innerHTML = '';
+
+            FOOD_CATALOG.forEach(food => {
+                const count = gameState.food[food.id] || 0;
+                const badge = document.createElement('div');
+                badge.className = `flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs sm:text-sm font-bold ${
+                    count > 0 ? 'bg-white border-amber-300 text-amber-950' : 'bg-amber-100/50 border-amber-200 text-amber-600/70'
+                }`;
+                badge.innerHTML = `<span>${food.emoji}</span><span>${food.name}:</span><span>${count}</span>`;
+                bar.appendChild(badge);
+            });
+
+            // Produkter i förrådet
+            let totalProduceValue = 0;
+            Object.keys(gameState.produce).forEach(prodId => {
+                const count = gameState.produce[prodId] || 0;
+                const info = PRODUCE_MAP[prodId];
+                if (count > 0 && info) {
+                    totalProduceValue += count * info.value;
+                    const badge = document.createElement('div');
+                    badge.className = 'flex items-center gap-1 px-2.5 py-1 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-950 text-xs sm:text-sm font-bold';
+                    badge.innerHTML = `<span>${info.emoji}</span><span>${count}</span>`;
+                    bar.appendChild(badge);
+                }
+            });
+
+            const sellBtn = document.getElementById('sell-produce-btn');
+            const sellVal = document.getElementById('produce-value');
+            if (sellBtn && sellVal) {
+                if (totalProduceValue > 0) {
+                    sellBtn.classList.remove('hidden');
+                    sellVal.textContent = totalProduceValue;
+                } else {
+                    sellBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function sellAllProduce() {
+            let earned = 0;
+            Object.keys(gameState.produce).forEach(prodId => {
+                const count = gameState.produce[prodId] || 0;
+                const info = PRODUCE_MAP[prodId];
+                if (count > 0 && info) {
+                    earned += count * info.value;
+                    gameState.produce[prodId] = 0;
+                }
+            });
+            if (earned > 0) {
+                gameState.coins += earned;
+                playSound('coin');
+                showToast(`💰 Du sålde gårdsvaror och tjänade +${earned} mynt!`);
+                updateHeaderUI();
+                updateInventoryUI();
+                saveGame();
+            }
+        }
+
+        /* ==========================================================================
+           5. DJUR I HAGEN, SKÖTSEL & MATNING
+           ========================================================================== */
+        function renderAnimals() {
+            const container = document.getElementById('animals-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            gameState.animals.forEach((pet, index) => {
+                const catalog = ANIMAL_CATALOG.find(a => a.id === pet.id) || ANIMAL_CATALOG[0];
+                const isSelected = selectedPetIndex === index;
+
+                const wrapper = document.createElement('div');
+                wrapper.id = `pet-node-${index}`;
+                wrapper.className = `absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer flex flex-col items-center transition-transform select-none ${
+                    isSelected ? 'z-20 scale-110' : 'z-10 hover:scale-105'
+                }`;
+                wrapper.style.left = pet.x + '%';
+                wrapper.style.top = pet.y + '%';
+                wrapper.onclick = () => selectPet(index);
+
+                const hungryBadge = pet.hunger < 40
+                    ? `<span class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shadow animate-bounce">🍎 Hungrig!</span>`
+                    : '';
+
+                wrapper.innerHTML = `
+                    <div class="relative">
+                        ${hungryBadge}
+                        <div id="pet-emoji-${index}" class="text-4xl sm:text-5xl drop-shadow-md pet-idle" style="transform: scaleX(${pet.dir < 0 ? -1 : 1});">
+                            ${catalog.emoji}
+                        </div>
+                    </div>
+                    <div class="mt-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold shadow-sm border ${
+                        isSelected
+                            ? 'bg-amber-400 text-amber-950 border-amber-700'
+                            : 'bg-white/90 text-amber-950 border-amber-300'
+                    }">
+                        ${pet.name}
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            });
+        }
+
+        function selectPet(index) {
+            selectedPetIndex = index;
+            playSound('pop');
+            renderAnimals();
+            updatePetBanner();
+        }
+
+        function closePetBanner() {
+            selectedPetIndex = null;
+            const banner = document.getElementById('selected-pet-banner');
+            if (banner) banner.classList.add('hidden');
+            renderAnimals();
+        }
+
+        function updatePetBanner() {
+            const banner = document.getElementById('selected-pet-banner');
+            if (!banner) return;
+            if (selectedPetIndex === null || !gameState.animals[selectedPetIndex]) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const pet = gameState.animals[selectedPetIndex];
+            const catalog = ANIMAL_CATALOG.find(a => a.id === pet.id) || ANIMAL_CATALOG[0];
+
+            banner.classList.remove('hidden');
+            document.getElementById('banner-emoji').textContent = catalog.emoji;
+            document.getElementById('banner-name').textContent = pet.name;
+            document.getElementById('banner-species').textContent = catalog.species;
+            document.getElementById('banner-hunger-bar').style.width = Math.min(100, Math.max(0, pet.hunger)) + '%';
+            document.getElementById('banner-happy-bar').style.width = Math.min(100, Math.max(0, pet.happiness)) + '%';
+
+            const feedContainer = document.getElementById('banner-feed-buttons');
+            feedContainer.innerHTML = '';
+
+            let hasAnyFood = false;
+            FOOD_CATALOG.forEach(food => {
+                const count = gameState.food[food.id] || 0;
+                if (count > 0) hasAnyFood = true;
+                const btn = document.createElement('button');
+                btn.disabled = count <= 0;
+                const isFav = catalog.favoriteFood === food.id;
+                btn.className = `btn-farm px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 border ${
+                    count > 0
+                        ? (isFav ? 'bg-amber-200 hover:bg-amber-300 border-amber-500 text-amber-950' : 'bg-emerald-100 hover:bg-emerald-200 border-emerald-400 text-emerald-950')
+                        : 'bg-gray-100 border-gray-200 text-gray-400'
+                }`;
+                btn.innerHTML = `<span>${food.emoji}</span><span>${food.name} (${count})</span>`;
+                btn.onclick = () => feedSelectedAnimal(food.id);
+                feedContainer.appendChild(btn);
+            });
+
+            if (!hasAnyFood) {
+                const hint = document.createElement('span');
+                hint.className = 'text-xs font-bold text-amber-700';
+                hint.textContent = 'Slut på mat – köp mer i butiken!';
+                feedContainer.appendChild(hint);
+            }
+        }
+
+        function triggerPetHappyAnimation(index) {
+            const emojiEl = document.getElementById(`pet-emoji-${index}`);
+            if (!emojiEl) return;
+            emojiEl.classList.remove('pet-idle');
+            emojiEl.classList.add('pet-happy');
+            setTimeout(() => {
+                emojiEl.classList.remove('pet-happy');
+                emojiEl.classList.add('pet-idle');
+            }, 800);
+        }
+
+        function petSelectedAnimal() {
+            if (selectedPetIndex === null || !gameState.animals[selectedPetIndex]) return;
+            const pet = gameState.animals[selectedPetIndex];
+            pet.happiness = Math.min(100, pet.happiness + 12);
+            playSound('pet');
+            triggerPetHappyAnimation(selectedPetIndex);
+            spawnParticle(pet.x, Math.max(12, pet.y - 10), '💖');
+            updatePetBanner();
+            saveGame();
+        }
+
+        function feedSelectedAnimal(foodId) {
+            if (selectedPetIndex === null || !gameState.animals[selectedPetIndex]) return;
+            const count = gameState.food[foodId] || 0;
+            if (count <= 0) {
+                showToast('Du har slut på den maten! Köp mer i bondgårdsbutiken 🏪');
+                return;
+            }
+
+            const pet = gameState.animals[selectedPetIndex];
+            const catalog = ANIMAL_CATALOG.find(a => a.id === pet.id) || ANIMAL_CATALOG[0];
+            const food = FOOD_CATALOG.find(f => f.id === foodId);
+            if (!food) return;
+
+            gameState.food[foodId] = count - 1;
+            const isFavorite = catalog.favoriteFood === foodId;
+            const hungerGain = food.hungerRestore + (isFavorite ? 15 : 0);
+            const happyGain = food.happyRestore + (isFavorite ? 15 : 0);
+
+            pet.hunger = Math.min(100, pet.hunger + hungerGain);
+            pet.happiness = Math.min(100, pet.happiness + happyGain);
+            pet.feedCount = (pet.feedCount || 0) + 1;
+
+            playSound('feed');
+            triggerPetHappyAnimation(selectedPetIndex);
+            spawnParticle(pet.x, Math.max(12, pet.y - 10), isFavorite ? `${food.emoji} ❤️ Favorit!` : `${food.emoji} Mums!`);
+
+            // Ge gårdsprodukt när djuret är mätt och glatt
+            if (pet.hunger >= 70 && pet.happiness >= 70) {
+                const prod = catalog.produce;
+                gameState.produce[prod.id] = (gameState.produce[prod.id] || 0) + 1;
+                setTimeout(() => {
+                    spawnParticle(pet.x + 4, Math.max(10, pet.y - 14), `+1 ${prod.emoji}`);
+                    showToast(`${pet.name} blev supernöjd och gav dig ${prod.name} (${prod.emoji})!`);
+                    updateInventoryUI();
+                    saveGame();
+                }, 400);
+            }
+
+            updateInventoryUI();
+            updatePetBanner();
+            renderAnimals();
+            saveGame();
+        }
+
+        // Låt djuren vandra lugnt runt i hagen och långsamt bli lite hungriga
+        function startFarmSimulation() {
+            setInterval(() => {
+                gameState.animals.forEach((pet, idx) => {
+                    if (Math.random() < 0.04) {
+                        pet.vx = (Math.random() - 0.5) * 0.25;
+                        if (Math.abs(pet.vx) > 0.02) {
+                            pet.dir = pet.vx >= 0 ? 1 : -1;
+                        }
+                    }
+                    pet.x += pet.vx || 0;
+                    if (pet.x < 10) { pet.x = 10; pet.vx = Math.abs(pet.vx || 0.06); pet.dir = 1; }
+                    if (pet.x > 90) { pet.x = 90; pet.vx = -Math.abs(pet.vx || 0.06); pet.dir = -1; }
+
+                    const node = document.getElementById(`pet-node-${idx}`);
+                    if (node) {
+                        node.style.left = pet.x + '%';
+                    }
+                });
+
+                // Flytta vargen närmare sitt utvalda djur om den är aktiv
+                if (wolfState.active) {
+                    const target = gameState.animals[wolfState.targetIndex] || gameState.animals[0];
+                    if (target) {
+                        wolfState.x += (target.x - wolfState.x) * 0.015;
+                        wolfState.y += (target.y - wolfState.y) * 0.015;
+                        const wolfEl = document.getElementById('wolf-sprite');
+                        if (wolfEl) {
+                            wolfEl.style.left = wolfState.x + '%';
+                            wolfEl.style.top = wolfState.y + '%';
+                        }
+                    }
+                }
+            }, 60);
+
+            // Långsam hunger-minskning var 25:e sekund
+            setInterval(() => {
+                let changed = false;
+                gameState.animals.forEach(pet => {
+                    if (pet.hunger > 15) {
+                        pet.hunger = Math.max(15, pet.hunger - 2);
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    renderAnimals();
+                    updatePetBanner();
+                    saveGame();
+                }
+            }, 25000);
+
+            // Vargens nedräkning varje sekund & slumpmässig vargattack
+            setInterval(() => {
+                if (wolfState.active) {
+                    wolfState.timeLeft -= 1;
+                    updateWolfTimersUI();
+                    if (wolfState.timeLeft <= 0) {
+                        handleWolfSuccessCapture();
+                    }
+                } else {
+                    // Vargen kan dyka upp när man har minst 2 djur och inte har någon öppen modal
+                    const anyModalOpen =
+                        !document.getElementById('math-modal').classList.contains('hidden') ||
+                        !document.getElementById('shop-modal').classList.contains('hidden') ||
+                        !document.getElementById('name-modal').classList.contains('hidden') ||
+                        !document.getElementById('reset-modal').classList.contains('hidden');
+
+                    if (!anyModalOpen && gameState.animals.length >= 2 && Math.random() < 0.035) {
+                        spawnWolfAttack();
+                    }
+                }
+            }, 1000);
+        }
+
+        /* ==========================================================================
+           5B. VARGEN VILDE & HANS OLIKA UTMANINGAR
+           ========================================================================== */
+        function spawnWolfAttack() {
+            if (wolfState.active || gameState.animals.length < 2) return;
+            const targetIdx = randInt(0, gameState.animals.length - 1);
+            const targetPet = gameState.animals[targetIdx];
+
+            wolfState = {
+                active: true,
+                targetIndex: targetIdx,
+                timeLeft: 40,
+                step: 0,
+                x: targetPet.x > 50 ? 8 : 92,
+                y: targetPet.y,
+                currentChallenge: null,
+                locked: false
+            };
+
+            playSound('wolf');
+            showToast(`🐺 Se upp! Vargen Vilde smyger mot ${targetPet.name}! Klicka på vargen för att stoppa honom!`);
+            updateWolfBannerUI();
+        }
+
+        function updateWolfBannerUI() {
+            const banner = document.getElementById('wolf-alert-banner');
+            const sprite = document.getElementById('wolf-sprite');
+            if (!wolfState.active) {
+                if (banner) banner.classList.add('hidden');
+                if (sprite) sprite.classList.add('hidden');
+                return;
+            }
+            const targetPet = gameState.animals[wolfState.targetIndex] || gameState.animals[0];
+            if (banner) {
+                banner.classList.remove('hidden');
+                document.getElementById('wolf-target-label').textContent = targetPet ? targetPet.name : 'ditt djur';
+            }
+            if (sprite) {
+                sprite.classList.remove('hidden');
+                sprite.style.left = wolfState.x + '%';
+                sprite.style.top = wolfState.y + '%';
+            }
+            updateWolfTimersUI();
+        }
+
+        function updateWolfTimersUI() {
+            const bTimer = document.getElementById('wolf-timer-display');
+            const mTimer = document.getElementById('wolf-modal-timer');
+            if (bTimer) bTimer.textContent = `${wolfState.timeLeft}s`;
+            if (mTimer) mTimer.textContent = `${wolfState.timeLeft}s`;
+        }
+
+        function openWolfModal() {
+            if (!wolfState.active) return;
+            playSound('pop');
+            const targetPet = gameState.animals[wolfState.targetIndex] || gameState.animals[0];
+            document.getElementById('wolf-modal-pet-name').textContent = targetPet ? targetPet.name : 'ditt djur';
+            document.getElementById('wolf-modal').classList.remove('hidden');
+            updateWolfStepsUI();
+            if (!wolfState.currentChallenge) {
+                generateWolfChallenge();
+            }
+        }
+
+        function closeWolfModal() {
+            playSound('pop');
+            document.getElementById('wolf-modal').classList.add('hidden');
+        }
+
+        function updateWolfStepsUI() {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`wolf-step-${i}`);
+                if (!el) continue;
+                if (i - 1 < wolfState.step) {
+                    el.className = 'w-8 h-8 rounded-full bg-emerald-500 text-white font-display font-bold flex items-center justify-center text-sm shadow';
+                    el.textContent = '✓';
+                } else if (i - 1 === wolfState.step) {
+                    el.className = 'w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-display font-bold flex items-center justify-center text-sm shadow scale-110';
+                    el.textContent = String(i);
+                } else {
+                    el.className = 'w-8 h-8 rounded-full bg-white/20 text-white font-display font-bold flex items-center justify-center text-sm';
+                    el.textContent = String(i);
+                }
+            }
+        }
+
+        function generateWolfChallenge() {
+            wolfState.locked = false;
+            const feedbackEl = document.getElementById('wolf-challenge-feedback');
+            if (feedbackEl) feedbackEl.textContent = '';
+
+            const stepNum = wolfState.step + 1;
+            let typeLabel = '';
+            let hintText = '';
+            let questionText = '';
+            let answer = 0;
+
+            // 3 olika utmaningstyper: 1) Saknat tal, 2) Talföljd/mönster, 3) Dubbelt / Hälften / Gåta
+            if (wolfState.step === 0) {
+                typeLabel = `🧩 Utmaning ${stepNum}/3: Saknat tal`;
+                hintText = 'Vilket tal ska stå i rutan för att det ska stämma?';
+                if (Math.random() < 0.5) {
+                    const a = randInt(3, 14);
+                    const missing = randInt(2, 12);
+                    questionText = `${a} + [ ? ] = ${a + missing}`;
+                    answer = missing;
+                } else {
+                    const total = randInt(10, 24);
+                    const missing = randInt(2, total - 2);
+                    questionText = `${total} − [ ? ] = ${total - missing}`;
+                    answer = missing;
+                }
+            } else if (wolfState.step === 1) {
+                typeLabel = `🔢 Utmaning ${stepNum}/3: Talföljd`;
+                hintText = 'Vilket tal kommer härnäst i vargens mönster?';
+                const stepBy = [2, 3, 5, 10][randInt(0, 3)];
+                const start = randInt(1, 5) * stepBy;
+                questionText = `${start}, ${start + stepBy}, ${start + stepBy * 2}, [ ? ]`;
+                answer = start + stepBy * 3;
+            } else {
+                typeLabel = `⚡ Utmaning ${stepNum}/3: Kluring`;
+                if (Math.random() < 0.5) {
+                    const base = randInt(3, 15);
+                    hintText = 'Räkna snabbt innan vargen hinner fram!';
+                    questionText = `Dubbelt så mycket som ${base}?`;
+                    answer = base * 2;
+                } else {
+                    const half = randInt(3, 14);
+                    hintText = 'Räkna snabbt innan vargen hinner fram!';
+                    questionText = `Hälften av ${half * 2}?`;
+                    answer = half;
+                }
+            }
+
+            const choicesSet = new Set([answer]);
+            while (choicesSet.size < 4) {
+                const delta = randInt(-5, 6);
+                const cand = answer + (delta === 0 ? 4 : delta);
+                if (cand >= 0) choicesSet.add(cand);
+            }
+
+            const choices = Array.from(choicesSet).sort(() => Math.random() - 0.5);
+            wolfState.currentChallenge = { answer };
+
+            document.getElementById('wolf-challenge-type').textContent = typeLabel;
+            document.getElementById('wolf-challenge-hint').textContent = hintText;
+            document.getElementById('wolf-challenge-question').textContent = questionText;
+
+            const container = document.getElementById('wolf-challenge-choices');
+            container.innerHTML = '';
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-farm bg-gradient-to-b from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border-2 border-amber-400 text-amber-950 font-display font-bold text-2xl py-3 rounded-2xl shadow-sm';
+                btn.textContent = choice;
+                btn.onclick = () => handleWolfAnswer(choice, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleWolfAnswer(chosen, btnEl) {
+            if (!wolfState.active || wolfState.locked || !wolfState.currentChallenge) return;
+            const feedbackEl = document.getElementById('wolf-challenge-feedback');
+            const cardEl = document.getElementById('wolf-challenge-card');
+
+            if (chosen === wolfState.currentChallenge.answer) {
+                wolfState.locked = true;
+                wolfState.step += 1;
+                playSound('correct');
+                btnEl.className = 'btn-farm bg-emerald-500 border-2 border-emerald-700 text-white font-display font-bold text-2xl py-3 rounded-2xl shadow';
+                updateWolfStepsUI();
+
+                if (wolfState.step >= 3) {
+                    const savedPet = gameState.animals[wolfState.targetIndex] || gameState.animals[0];
+                    const savedName = savedPet ? savedPet.name : 'ditt djur';
+                    wolfState.active = false;
+                    wolfState.currentChallenge = null;
+                    gameState.coins += 25;
+                    gameState.solvedCount += 3;
+
+                    feedbackEl.className = 'mt-3 min-h-[24px] font-bold text-sm text-emerald-700';
+                    feedbackEl.textContent = `🎉 Du skrämde iväg vargen och räddade ${savedName}! +25 🪙`;
+                    playSound('coin');
+                    updateHeaderUI();
+                    saveGame();
+
+                    setTimeout(() => {
+                        closeWolfModal();
+                        updateWolfBannerUI();
+                        if (savedPet) {
+                            spawnParticle(savedPet.x, Math.max(12, savedPet.y - 10), '🛡️ Räddad!');
+                        }
+                        showToast(`🐺💨 Vargen Vilde sprang till skogs! Du räddade ${savedName} och fick +25 mynt!`);
+                    }, 1100);
+                } else {
+                    feedbackEl.className = 'mt-3 min-h-[24px] font-bold text-sm text-emerald-700';
+                    feedbackEl.textContent = '✅ Snyggt! Vargen backar ett steg...';
+                    setTimeout(() => {
+                        generateWolfChallenge();
+                    }, 650);
+                }
+            } else {
+                wolfState.timeLeft = Math.max(1, wolfState.timeLeft - 4);
+                updateWolfTimersUI();
+                playSound('wrong');
+                btnEl.disabled = true;
+                btnEl.className = 'bg-red-100 border-2 border-red-300 text-red-400 font-display font-bold text-2xl py-3 rounded-2xl opacity-60 cursor-not-allowed';
+
+                if (cardEl) {
+                    cardEl.classList.remove('animate-shake');
+                    void cardEl.offsetWidth;
+                    cardEl.classList.add('animate-shake');
+                }
+                feedbackEl.className = 'mt-3 min-h-[24px] font-bold text-sm text-red-600';
+                feedbackEl.textContent = '⚠️ Fel svar! Vargen kommer närmare (−4s)!';
+            }
+        }
+
+        function handleWolfSuccessCapture() {
+            if (!wolfState.active) return;
+            const victim = gameState.animals[wolfState.targetIndex];
+            const victimName = victim ? victim.name : 'ett djur';
+
+            if (gameState.animals.length > 1 && victim) {
+                gameState.animals.splice(wolfState.targetIndex, 1);
+                if (selectedPetIndex === wolfState.targetIndex) {
+                    closePetBanner();
+                } else if (selectedPetIndex !== null && selectedPetIndex > wolfState.targetIndex) {
+                    selectedPetIndex -= 1;
+                }
+            }
+
+            wolfState.active = false;
+            wolfState.currentChallenge = null;
+            closeWolfModal();
+            updateWolfBannerUI();
+            updateHeaderUI();
+            renderAnimals();
+            saveGame();
+            playSound('wolf');
+            showToast(`🐺😢 Åh nej! Vargen Vilde tog med sig ${victimName} till skogen! Du kan köpa ett nytt djur i butiken.`);
+        }
+
+        /* ==========================================================================
+           6. MATTEMODAL, RÄKNESÄTT & BAKGRUNDSMILJÖER
+           ========================================================================== */
+        function openMathModal() {
+            playSound('pop');
+            const modal = document.getElementById('math-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            updateOperationButtons();
+            updateDifficultyButtons();
+            updateMathThemeButtons();
+            renderMathScene();
+            generateMathProblem();
+        }
+
+        function closeMathModal() {
+            playSound('pop');
+            const modal = document.getElementById('math-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function setMathTheme(theme) {
+            gameState.mathTheme = theme;
+            playSound('pop');
+            updateMathThemeButtons();
+            renderMathScene();
+            saveGame();
+        }
+
+        function updateMathThemeButtons() {
+            const themes = ['meadow', 'barn', 'orchard', 'night', 'auto'];
+            themes.forEach(t => {
+                const btn = document.getElementById(`bg-btn-${t}`);
+                if (!btn) return;
+                if (gameState.mathTheme === t) {
+                    btn.className = 'py-1 px-1 rounded-xl font-bold text-[11px] transition bg-emerald-600 text-white shadow flex flex-col items-center justify-center';
+                } else {
+                    btn.className = 'py-1 px-1 rounded-xl font-bold text-[11px] transition text-slate-800 hover:bg-white/80 flex flex-col items-center justify-center';
+                }
+            });
+        }
+
+        function getActiveSceneKey() {
+            if (gameState.mathTheme === 'auto') {
+                return MATH_SCENE_KEYS[gameState.autoSceneIndex % MATH_SCENE_KEYS.length];
+            }
+            return MATH_SCENES[gameState.mathTheme] ? gameState.mathTheme : 'meadow';
+        }
+
+        function renderMathScene() {
+            const sceneKey = getActiveSceneKey();
+            const scene = MATH_SCENES[sceneKey];
+            const bgContainer = document.getElementById('math-scene-bg');
+            const shell = document.getElementById('math-modal-shell');
+            const nameLabel = document.getElementById('active-scene-name');
+
+            if (bgContainer && scene) {
+                bgContainer.innerHTML = scene.render();
+            }
+            if (nameLabel && scene) {
+                nameLabel.textContent = gameState.mathTheme === 'auto' ? `Auto (${scene.name})` : scene.name;
+            }
+            if (shell && scene) {
+                shell.classList.remove('border-sky-300', 'border-red-400', 'border-amber-400', 'border-indigo-400');
+                shell.classList.add(scene.borderClass);
+            }
+        }
+
+        function celebrateMathScene() {
+            const p1 = document.getElementById('scene-pet-1');
+            const p2 = document.getElementById('scene-pet-2');
+            [p1, p2].forEach(el => {
+                if (!el) return;
+                el.classList.remove('bg-cheer');
+                void el.offsetWidth;
+                el.classList.add('bg-cheer');
+            });
+
+            const cel = document.getElementById('scene-celebration');
+            if (cel) {
+                const icons = ['⭐', '💖', '🌟', '🎉'];
+                for (let i = 0; i < 4; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'floating-particle text-2xl';
+                    p.style.left = (20 + i * 18) + '%';
+                    p.style.bottom = '20%';
+                    p.textContent = icons[i % icons.length];
+                    cel.appendChild(p);
+                    setTimeout(() => p.remove(), 1100);
+                }
+            }
+        }
+
+        function setOperation(op) {
+            gameState.operation = op;
+            playSound('pop');
+            updateOperationButtons();
+            generateMathProblem();
+            saveGame();
+        }
+
+        function updateOperationButtons() {
+            const ops = ['addition', 'subtraction', 'multiplication', 'division', 'mixed'];
+            ops.forEach(op => {
+                const btn = document.getElementById(`op-${op}`);
+                if (!btn) return;
+                const extraCol = op === 'mixed' ? 'col-span-2 sm:col-span-1 ' : '';
+                if (gameState.operation === op) {
+                    btn.className = `${extraCol}py-1.5 px-1.5 rounded-xl font-bold text-xs transition bg-indigo-600 text-white shadow flex flex-col items-center justify-center`;
+                } else {
+                    btn.className = `${extraCol}py-1.5 px-1.5 rounded-xl font-bold text-xs transition text-indigo-950 hover:bg-white/80 flex flex-col items-center justify-center`;
+                }
+            });
+        }
+
+        function setDifficulty(diff) {
+            gameState.difficulty = diff;
+            playSound('pop');
+            updateDifficultyButtons();
+            generateMathProblem();
+            saveGame();
+        }
+
+        function updateDifficultyButtons() {
+            const diffs = ['easy', 'medium', 'hard'];
+            diffs.forEach(d => {
+                const btn = document.getElementById(`diff-${d}`);
+                if (!btn) return;
+                if (gameState.difficulty === d) {
+                    btn.className = 'py-1.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition bg-blue-600 text-white shadow';
+                } else {
+                    btn.className = 'py-1.5 px-2 rounded-xl font-bold text-xs sm:text-sm transition text-blue-900 hover:bg-white/80';
+                }
+            });
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateMathProblem() {
+            mathLocked = false;
+            const feedbackEl = document.getElementById('math-feedback');
+            if (feedbackEl) feedbackEl.textContent = '';
+
+            const diff = gameState.difficulty;
+            const reward = diff === 'easy' ? 5 : (diff === 'medium' ? 10 : 18);
+
+            let op = gameState.operation;
+            if (op === 'mixed') {
+                const pool = ['addition', 'subtraction', 'multiplication', 'division'];
+                op = pool[randInt(0, pool.length - 1)];
+            }
+
+            let questionText = '';
+            let answer = 0;
+            let label = '';
+
+            if (op === 'addition') {
+                label = '➕ Addition';
+                if (diff === 'easy') {
+                    const a = randInt(1, 10);
+                    const b = randInt(1, 10);
+                    questionText = `${a} + ${b} = ?`;
+                    answer = a + b;
+                } else if (diff === 'medium') {
+                    const a = randInt(10, 55);
+                    const b = randInt(5, 44);
+                    questionText = `${a} + ${b} = ?`;
+                    answer = a + b;
+                } else {
+                    const a = randInt(15, 60);
+                    const b = randInt(12, 45);
+                    const c = randInt(5, 25);
+                    questionText = `${a} + ${b} + ${c} = ?`;
+                    answer = a + b + c;
+                }
+            } else if (op === 'subtraction') {
+                label = '➖ Subtraktion';
+                if (diff === 'easy') {
+                    const a = randInt(4, 20);
+                    const b = randInt(1, a);
+                    questionText = `${a} − ${b} = ?`;
+                    answer = a - b;
+                } else if (diff === 'medium') {
+                    const a = randInt(20, 90);
+                    const b = randInt(5, a - 2);
+                    questionText = `${a} − ${b} = ?`;
+                    answer = a - b;
+                } else {
+                    const a = randInt(60, 150);
+                    const b = randInt(18, 55);
+                    questionText = `${a} − ${b} = ?`;
+                    answer = a - b;
+                }
+            } else if (op === 'multiplication') {
+                label = '✖️ Multiplikation';
+                if (diff === 'easy') {
+                    const a = randInt(1, 5);
+                    const b = randInt(1, 5);
+                    questionText = `${a} × ${b} = ?`;
+                    answer = a * b;
+                } else if (diff === 'medium') {
+                    const a = randInt(2, 10);
+                    const b = randInt(2, 10);
+                    questionText = `${a} × ${b} = ?`;
+                    answer = a * b;
+                } else {
+                    const a = randInt(6, 14);
+                    const b = randInt(4, 12);
+                    questionText = `${a} × ${b} = ?`;
+                    answer = a * b;
+                }
+            } else {
+                label = '➗ Division';
+                if (diff === 'easy') {
+                    const divisor = randInt(2, 5);
+                    const quotient = randInt(1, 5);
+                    const dividend = divisor * quotient;
+                    questionText = `${dividend} ÷ ${divisor} = ?`;
+                    answer = quotient;
+                } else if (diff === 'medium') {
+                    const divisor = randInt(2, 9);
+                    const quotient = randInt(2, 10);
+                    const dividend = divisor * quotient;
+                    questionText = `${dividend} ÷ ${divisor} = ?`;
+                    answer = quotient;
+                } else {
+                    const divisor = randInt(4, 12);
+                    const quotient = randInt(5, 14);
+                    const dividend = divisor * quotient;
+                    questionText = `${dividend} ÷ ${divisor} = ?`;
+                    answer = quotient;
+                }
+            }
+
+            // Skapa 4 unika svarsalternativ
+            const choicesSet = new Set([answer]);
+            while (choicesSet.size < 4) {
+                const offset = randInt(-6, 6);
+                const candidate = answer + (offset === 0 ? 3 : offset);
+                if (candidate >= 0) {
+                    choicesSet.add(candidate);
+                }
+            }
+
+            const choices = Array.from(choicesSet).sort(() => Math.random() - 0.5);
+            currentMathProblem = { answer, reward };
+
+            document.getElementById('math-category-label').textContent = label;
+            document.getElementById('math-question').textContent = questionText;
+
+            const choicesContainer = document.getElementById('math-choices');
+            choicesContainer.innerHTML = '';
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-farm bg-gradient-to-b from-sky-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 border-2 border-blue-300 text-blue-950 font-display font-bold text-2xl sm:text-3xl py-3 sm:py-4 rounded-2xl shadow-sm';
+                btn.textContent = choice;
+                btn.onclick = () => handleMathAnswer(choice, btn);
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleMathAnswer(chosen, btnEl) {
+            if (mathLocked || !currentMathProblem) return;
+            const feedbackEl = document.getElementById('math-feedback');
+            const cardEl = document.getElementById('math-card');
+
+            if (chosen === currentMathProblem.answer) {
+                mathLocked = true;
+                gameState.solvedCount += 1;
+                gameState.streak += 1;
+                const streakBonus = gameState.streak % 3 === 0 ? 5 : 0;
+                const milestoneBonus = gameState.solvedCount % 10 === 0 ? 20 : 0;
+                const totalEarned = currentMathProblem.reward + streakBonus + milestoneBonus;
+                gameState.coins += totalEarned;
+
+                playSound(milestoneBonus > 0 ? 'coin' : 'correct');
+                celebrateMathScene();
+
+                btnEl.className = 'btn-farm bg-emerald-500 border-2 border-emerald-700 text-white font-display font-bold text-2xl sm:text-3xl py-3 sm:py-4 rounded-2xl shadow-md';
+                feedbackEl.className = 'mt-3 min-h-[26px] font-bold text-sm sm:text-base text-emerald-700';
+
+                if (milestoneBonus > 0) {
+                    const barEl = document.getElementById('milestone-progress-bar');
+                    const textEl = document.getElementById('milestone-progress-text');
+                    if (barEl) barEl.style.width = '100%';
+                    if (textEl) textEl.textContent = '10';
+                    feedbackEl.textContent = `🏆 10 uppgifter klara! +${currentMathProblem.reward} 🪙 + 20 🪙 bonus!`;
+                    showToast(`🎁 Grattis! Du klarade 10 matteuppgifter och fick +20 mynt i bonus!`);
+                } else if (streakBonus > 0) {
+                    feedbackEl.textContent = `🎉 Rätt! +${currentMathProblem.reward} 🪙 + ${streakBonus} 🪙 svitbonus!`;
+                } else {
+                    feedbackEl.textContent = `🌟 Helt rätt! +${totalEarned} 🪙`;
+                }
+
+                if (gameState.mathTheme === 'auto' && gameState.streak % 3 === 0) {
+                    gameState.autoSceneIndex = (gameState.autoSceneIndex + 1) % MATH_SCENE_KEYS.length;
+                    setTimeout(renderMathScene, 450);
+                }
+
+                updateHeaderUI();
+                if (milestoneBonus > 0) {
+                    const barEl = document.getElementById('milestone-progress-bar');
+                    const textEl = document.getElementById('milestone-progress-text');
+                    if (barEl) barEl.style.width = '100%';
+                    if (textEl) textEl.textContent = '10';
+                }
+                saveGame();
+
+                setTimeout(() => {
+                    updateHeaderUI();
+                    generateMathProblem();
+                }, milestoneBonus > 0 ? 1300 : 950);
+            } else {
+                gameState.streak = 0;
+                playSound('wrong');
+                btnEl.disabled = true;
+                btnEl.className = 'bg-red-100 border-2 border-red-300 text-red-400 font-display font-bold text-2xl sm:text-3xl py-3 sm:py-4 rounded-2xl opacity-60 cursor-not-allowed';
+
+                if (cardEl) {
+                    cardEl.classList.remove('animate-shake');
+                    void cardEl.offsetWidth;
+                    cardEl.classList.add('animate-shake');
+                }
+
+                feedbackEl.className = 'mt-3 min-h-[26px] font-bold text-sm sm:text-base text-red-600';
+                feedbackEl.textContent = '🤔 Inte riktigt – prova ett annat svar!';
+                updateHeaderUI();
+                saveGame();
+            }
+        }
+
+        /* ==========================================================================
+           7. BONDGÅRDSBUTIKEN (KÖP DJUR & FODER)
+           ========================================================================== */
+        function openShopModal() {
+            playSound('pop');
+            const modal = document.getElementById('shop-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            updateHeaderUI();
+            renderShopItems();
+        }
+
+        function closeShopModal() {
+            playSound('pop');
+            const modal = document.getElementById('shop-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function switchShopTab(tab) {
+            currentShopTab = tab;
+            playSound('pop');
+            const tabAnimals = document.getElementById('tab-animals');
+            const tabFood = document.getElementById('tab-food');
+
+            if (tab === 'animals') {
+                tabAnimals.className = 'px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base bg-amber-50 text-amber-950 border-t-2 border-x-2 border-amber-300 -mb-[1px]';
+                tabFood.className = 'px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base text-amber-800 hover:bg-amber-200/50';
+            } else {
+                tabFood.className = 'px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base bg-amber-50 text-amber-950 border-t-2 border-x-2 border-amber-300 -mb-[1px]';
+                tabAnimals.className = 'px-4 py-2.5 rounded-t-2xl font-display font-bold text-sm sm:text-base text-amber-800 hover:bg-amber-200/50';
+            }
+            renderShopItems();
+        }
+
+        function renderShopItems() {
+            const container = document.getElementById('shop-items-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (currentShopTab === 'animals') {
+                ANIMAL_CATALOG.forEach(animal => {
+                    const ownedCount = gameState.animals.filter(a => a.id === animal.id).length;
+                    const solvedMet = gameState.solvedCount >= (animal.requiredSolved || 0);
+                    const animalsMet = gameState.animals.length >= (animal.requiredAnimals || 0);
+                    const unlocked = solvedMet && animalsMet;
+                    const canAfford = gameState.coins >= animal.price && unlocked;
+                    const favFood = FOOD_CATALOG.find(f => f.id === animal.favoriteFood);
+
+                    const card = document.createElement('div');
+                    card.className = `bg-white border-2 rounded-2xl p-3.5 flex flex-col justify-between shadow-sm ${
+                        ownedCount > 0 ? 'border-emerald-300 bg-emerald-50/40' : (!unlocked ? 'border-gray-300 bg-gray-50/80' : 'border-amber-200')
+                    }`;
+
+                    let lockBadges = '';
+                    if (!unlocked) {
+                        lockBadges = `
+                            <div class="mt-2 bg-amber-100/90 border border-amber-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-amber-950 space-y-0.5">
+                                <div class="text-amber-800 uppercase tracking-wide text-[10px]">🔒 Krav för att låsa upp:</div>
+                                <div class="${solvedMet ? 'text-emerald-700' : 'text-red-700'}">
+                                    ${solvedMet ? '✅' : '⭐'} Minst ${animal.requiredSolved} lösta tal (${gameState.solvedCount}/${animal.requiredSolved})
+                                </div>
+                                <div class="${animalsMet ? 'text-emerald-700' : 'text-red-700'}">
+                                    ${animalsMet ? '✅' : '🐾'} Minst ${animal.requiredAnimals} djur på gården (${gameState.animals.length}/${animal.requiredAnimals})
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <div class="text-4xl ${!unlocked ? 'bg-gray-200 grayscale opacity-75' : 'bg-amber-100'} p-2.5 rounded-2xl shrink-0">${animal.emoji}</div>
+                            <div class="flex-1">
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <h3 class="font-display font-bold text-lg text-amber-950">${animal.species} (${animal.defaultName})</h3>
+                                    ${ownedCount > 0 ? `<span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">På gården: ${ownedCount} st</span>` : ''}
+                                </div>
+                                <p class="text-xs text-gray-600 mt-0.5">${animal.description}</p>
+                                <div class="flex flex-wrap gap-1.5 mt-2 text-[11px] font-bold">
+                                    <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">Favorit: ${favFood ? favFood.emoji + ' ' + favFood.name : ''}</span>
+                                    <span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">Ger: ${animal.produce.emoji} ${animal.produce.name}</span>
+                                </div>
+                                ${lockBadges}
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-amber-100 flex justify-end">
+                            ${
+                                !unlocked
+                                    ? `<button disabled class="btn-farm bg-gray-300 text-gray-600 font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-1.5">
+                                        <span>🔒 Låst (${animal.price} 🪙)</span>
+                                       </button>`
+                                    : `<button onclick="buyAnimal('${animal.id}')" ${!canAfford ? 'disabled' : ''} class="btn-farm bg-amber-500 hover:bg-amber-400 text-white font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-1.5">
+                                        <span>${ownedCount > 0 ? 'Köp en till' : 'Köp'} för ${animal.price} 🪙</span>
+                                       </button>`
+                            }
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                FOOD_CATALOG.forEach(food => {
+                    const ownedCount = gameState.food[food.id] || 0;
+                    const canAfford = gameState.coins >= food.price;
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white border-2 border-amber-200 rounded-2xl p-3.5 flex flex-col justify-between shadow-sm';
+
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <div class="text-4xl bg-emerald-50 p-2.5 rounded-2xl shrink-0">${food.emoji}</div>
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-display font-bold text-lg text-amber-950">${food.name} (×${food.amountPerBuy})</h3>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-0.5">${food.description}</p>
+                                <div class="mt-2 text-[11px] font-bold text-emerald-800">
+                                    I förrådet: ${ownedCount} st • +${food.hungerRestore} mättnad
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-amber-100 flex justify-end">
+                            <button onclick="buyFood('${food.id}')" ${!canAfford ? 'disabled' : ''} class="btn-farm bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-4 py-2 rounded-xl text-sm flex items-center gap-1.5">
+                                <span>Köp ×${food.amountPerBuy} för ${food.price} 🪙</span>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function buyAnimal(animalId) {
+            const animal = ANIMAL_CATALOG.find(a => a.id === animalId);
+            if (!animal) return;
+            if (gameState.solvedCount < (animal.requiredSolved || 0) || gameState.animals.length < (animal.requiredAnimals || 0)) {
+                showToast(`🔒 Du behöver lösa ${animal.requiredSolved} tal och ha ${animal.requiredAnimals} djur först!`);
+                return;
+            }
+            if (gameState.coins < animal.price) {
+                showToast('Du behöver fler mynt! Räkna lite matte för att tjäna mynt 🧮');
+                return;
+            }
+
+            const existingSameCount = gameState.animals.filter(a => a.id === animal.id).length;
+            const suggestedName = existingSameCount === 0 ? animal.defaultName : `${animal.defaultName} #${existingSameCount + 1}`;
+            openBuyNameModal(animal, suggestedName);
+        }
+
+        function openBuyNameModal(animal, suggestedName) {
+            pendingNameAction = { mode: 'buy', animalId: animal.id };
+            document.getElementById('name-modal-emoji').textContent = animal.emoji;
+            document.getElementById('name-modal-title').textContent = `Döp din nya ${animal.species.toLowerCase()}!`;
+            document.getElementById('name-modal-subtitle').textContent = `Kostar ${animal.price} 🪙 – välj valfritt namn:`;
+            const input = document.getElementById('pet-name-input');
+            input.value = suggestedName;
+            document.getElementById('name-modal').classList.remove('hidden');
+            setTimeout(() => { input.focus(); input.select(); }, 50);
+        }
+
+        function openRenameModal(petIndex) {
+            if (petIndex === null || !gameState.animals[petIndex]) return;
+            const pet = gameState.animals[petIndex];
+            const catalog = ANIMAL_CATALOG.find(a => a.id === pet.id) || ANIMAL_CATALOG[0];
+            pendingNameAction = { mode: 'rename', petIndex };
+            document.getElementById('name-modal-emoji').textContent = catalog.emoji;
+            document.getElementById('name-modal-title').textContent = `Byt namn på ${pet.name}`;
+            document.getElementById('name-modal-subtitle').textContent = `Skriv ett nytt namn för din ${catalog.species.toLowerCase()}:`;
+            const input = document.getElementById('pet-name-input');
+            input.value = pet.name;
+            document.getElementById('name-modal').classList.remove('hidden');
+            setTimeout(() => { input.focus(); input.select(); }, 50);
+        }
+
+        function closeNameModal() {
+            pendingNameAction = null;
+            const modal = document.getElementById('name-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function submitPetName() {
+            if (!pendingNameAction) return;
+            const input = document.getElementById('pet-name-input');
+            const rawName = (input ? input.value : '').trim();
+
+            if (pendingNameAction.mode === 'buy') {
+                const animal = ANIMAL_CATALOG.find(a => a.id === pendingNameAction.animalId);
+                if (!animal || gameState.coins < animal.price) {
+                    closeNameModal();
+                    return;
+                }
+                const petName = rawName || animal.defaultName;
+                gameState.coins -= animal.price;
+                gameState.animals.push({
+                    id: animal.id,
+                    name: petName,
+                    hunger: 80,
+                    happiness: 90,
+                    x: randInt(15, 85),
+                    y: randInt(22, 78),
+                    vx: (Math.random() - 0.5) * 0.2,
+                    dir: Math.random() > 0.5 ? 1 : -1,
+                    feedCount: 0
+                });
+                closeNameModal();
+                playSound('coin');
+                showToast(`🎉 Välkommen till gården, ${petName} (${animal.species})!`);
+                updateHeaderUI();
+                renderAnimals();
+                renderShopItems();
+                saveGame();
+            } else if (pendingNameAction.mode === 'rename') {
+                const pet = gameState.animals[pendingNameAction.petIndex];
+                if (pet && rawName) {
+                    pet.name = rawName;
+                    playSound('pop');
+                    showToast(`✏️ Djuret heter nu ${pet.name}!`);
+                    renderAnimals();
+                    updatePetBanner();
+                    saveGame();
+                }
+                closeNameModal();
+            }
+        }
+
+        function buyFood(foodId) {
+            const food = FOOD_CATALOG.find(f => f.id === foodId);
+            if (!food) return;
+            if (gameState.coins < food.price) {
+                showToast('Du behöver fler mynt för att köpa mat 🪙');
+                return;
+            }
+
+            gameState.coins -= food.price;
+            gameState.food[food.id] = (gameState.food[food.id] || 0) + food.amountPerBuy;
+
+            playSound('coin');
+            showToast(`🎒 Du köpte ${food.amountPerBuy}× ${food.name} ${food.emoji}!`);
+            updateHeaderUI();
+            updateInventoryUI();
+            updatePetBanner();
+            renderShopItems();
+            saveGame();
+        }
+
+        /* ==========================================================================
+           8. ÅTERSTÄLLNING & START AV SPELET
+           ========================================================================== */
+        function askResetGame() {
+            const modal = document.getElementById('reset-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmResetGame() {
+            safeRemoveItem(STORAGE_KEY);
+            initDefaultState();
+            selectedPetIndex = null;
+            closeResetModal();
+            closeShopModal();
+            closePetBanner();
+            updateHeaderUI();
+            updateInventoryUI();
+            updateSoundIcon();
+            updateMusicButtonUI();
+            renderAnimals();
+            saveGame();
+            showToast('🌱 En helt ny bondgård har skapats!');
+        }
+
+        function bootstrapGame() {
+            loadGame();
+            updateHeaderUI();
+            updateInventoryUI();
+            updateSoundIcon();
+            updateMusicButtonUI();
+            renderAnimals();
+            startFarmSimulation();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapGame);
+        } else {
+            bootstrapGame();
+        }
+    </script>
+</body>
+</html>
